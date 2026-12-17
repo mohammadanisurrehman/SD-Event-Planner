@@ -1,0 +1,34 @@
+/* Extra styles for reports.html (loaded after dashboard.css) */
+.rh{font-size:1.3rem;margin:26px 0 12px}
+.rhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.rhead .rh{margin:0}
+.rhead input{width:200px}
+.hintline{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.tiles{margin-bottom:12px}
+.tile b{font-size:1.7rem;overflow-wrap:anywhere}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rrow{display:grid;grid-template-columns:1.3fr 2fr auto;gap:6px 16px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow small{display:block;color:var(--muted)}
+.rrow .end{text-align:right;font-weight:700}
+.rrow .late{color:var(--err)}
+.sumline{padding:13px 16px;background:var(--paper);font-weight:700;border-bottom:1px solid var(--line)}
+/* details popup */
+.rrow[data-id]{cursor:pointer}
+.rrow[data-id]:hover{background:#FDFAF7}
+#infoDialog{width:min(560px,calc(100% - 28px));max-height:92vh;overflow:auto;padding:0}
+.info-box{padding:28px}
+#infoDialog h2{margin-bottom:2px;overflow-wrap:anywhere}
+#infoDialog h3{font-family:var(--serif);font-size:1.1rem;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.contact{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.contact a{text-decoration:none;color:var(--text)}
+.contact a.btn{color:#fff}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.info dt{color:var(--muted)}
+.info dd{font-weight:700;text-align:right;overflow-wrap:anywhere;white-space:pre-line}
+.info .due{font-size:1.15rem}
+.info .due dt,.info .due dd{color:var(--err);font-weight:700}
+@media(max-width:640px){
+  .rrow{grid-template-columns:1fr}
+  .rrow .end{text-align:left}
+}

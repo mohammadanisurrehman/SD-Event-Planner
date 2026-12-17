@@ -1,0 +1,66 @@
+:root{
+  --ink:#0F2F2B; --ink-2:#17423C; --gold:#F2A71B; --rose:#C8416B;
+  --paper:#FBF7F4; --text:#1E1B1A; --muted:#5E5855; --line:#E7DED8; --err:#B3261E; --ok:#17603F;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;font-size:17px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+.login-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+
+/* left side */
+.brand-side{background:var(--ink);color:#fff;padding:36px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.brand-side::after{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FFD27A,var(--gold) 60%,#C98100);opacity:.9}
+.brand-side::before{content:"";position:absolute;right:120px;bottom:-60px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#F28DAB,var(--rose) 60%,#8E2549);opacity:.9}
+.back{color:#D4E0DD;text-decoration:none;font-size:.95rem;position:relative;z-index:2;width:max-content}
+.back:hover{color:#fff;text-decoration:underline}
+.brand-copy{position:relative;z-index:2;max-width:460px;padding-bottom:120px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.2rem;margin-bottom:28px}
+.brand-name span{color:var(--gold)}
+.brand-copy h1{font-family:var(--serif);font-size:clamp(2rem,3.6vw,3rem);line-height:1.15;margin-bottom:18px}
+.brand-copy p:last-child{color:#D4E0DD}
+
+/* right side */
+.form-side{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px;gap:18px}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px}
+.card h2{font-family:var(--serif);font-size:1.9rem;line-height:1.15;margin-bottom:8px}
+.hint{color:var(--muted);font-size:.97rem;margin-bottom:22px}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;margin-bottom:18px;background:var(--paper);transition:border-color .2s}
+input:focus{border-color:var(--gold);outline:none}
+input.bad{border-color:var(--err)}
+.pw{position:relative}
+.pw input{padding-right:78px}
+.toggle{position:absolute;right:8px;top:7px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:6px 10px;border-radius:8px;cursor:pointer}
+.toggle:hover{background:var(--line)}
+
+.submit{width:100%;padding:14px 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}
+.submit:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.link{display:block;margin:16px auto 0;border:0;background:none;color:var(--rose);font:inherit;font-weight:700;cursor:pointer}
+.link:hover{text-decoration:underline}
+
+.alert{padding:12px 14px;border-radius:12px;font-size:.95rem;margin-bottom:18px;border:1px solid}
+.alert.error{background:#FDECEA;color:var(--err);border-color:#F3C4C0}
+.alert.success{background:#E7F4EC;color:var(--ok);border-color:#B8DEC8}
+.card.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.foot{color:var(--muted);font-size:.88rem;text-align:center;max-width:420px}
+
+@media(max-width:860px){
+  .login-page{grid-template-columns:1fr}
+  .brand-side{padding:22px 22px 26px;gap:26px}
+  .brand-side::after,.brand-side::before{display:none}
+  .brand-copy{padding-bottom:0}
+  .brand-copy h1{font-size:1.8rem}
+  .form-side{padding:26px 16px 40px;justify-content:flex-start}
+  .card{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}

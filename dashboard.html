@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inventory | Standard Event Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="splash" id="splash">Checking access...</div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="logo" href="dashboard.html">Standard <span>Event</span> Planner</a>
+    <nav class="tabs" aria-label="Main">
+      <a class="on" href="dashboard.html">Inventory</a>
+      <a href="bookings.html">Bookings</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="who">
+      <span id="who"></span>
+      <button class="btn-out" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page" id="app" hidden>
+  <div class="head">
+    <div>
+      <h1>Inventory</h1>
+      <p class="sub">Track every item: total stock, quantity rented out and quantity available.</p>
+    </div>
+    <button class="btn" id="addBtn" type="button">+ Add item</button>
+  </div>
+
+  <div class="notice" id="lowAlert" role="status" hidden></div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><span>Total items</span><b id="tItems">0</b></div>
+    <div class="tile"><span>Total quantity</span><b id="tTotal">0</b></div>
+    <div class="tile"><span>Rented out</span><b id="tRented">0</b></div>
+    <div class="tile warn"><span>Low or out of stock</span><b id="tLow">0</b></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+    <select id="catFilter" aria-label="Category"><option value="">All categories</option></select>
+    <select id="statusFilter" aria-label="Status">
+      <option value="">All statuses</option>
+      <option value="low">Low stock</option>
+      <option value="out">Out of stock</option>
+    </select>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th><th>Category</th><th class="num">Total</th>
+          <th class="num">Rented out</th><th class="num">Available</th><th>Status</th><th class="act">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+</main>
+
+<!-- Add / Edit -->
+<dialog id="itemDialog" aria-labelledby="dlgTitle">
+  <form id="itemForm" novalidate>
+    <h2 id="dlgTitle">Add item</h2>
+    <div class="alert" id="formAlert" role="alert" hidden></div>
+
+    <label for="fName">Item name</label>
+    <input id="fName" required maxlength="80" placeholder="e.g. Plastic chair">
+
+    <label for="fCat">Category</label>
+    <input id="fCat" list="catList" maxlength="40" placeholder="e.g. Chairs">
+    <datalist id="catList"></datalist>
+
+    <div class="two">
+      <div>
+        <label for="fTotal">Total quantity</label>
+        <input id="fTotal" type="number" min="0" step="1" inputmode="numeric" required>
+      </div>
+      <div>
+        <label for="fLow">Low stock alert (at or below)</label>
+        <input id="fLow" type="number" min="0" step="1" inputmode="numeric" value="0">
+      </div>
+    </div>
+    <p class="note" id="rentedNote" hidden></p>
+
+    <label for="fImage">Image (optional)</label>
+    <div class="img-row">
+      <img id="imgPreview" alt="" hidden>
+      <input id="fImage" type="file" accept="image/*">
+    </div>
+
+    <div class="dlg-actions">
+      <button class="btn-ghost" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn" type="submit" id="saveBtn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Delete confirm -->
+<dialog id="delDialog" aria-labelledby="delTitle">
+  <h2 id="delTitle">Delete item?</h2>
+  <p id="delText"></p>
+  <div class="dlg-actions">
+    <button class="btn-ghost" type="button" id="delNo">Cancel</button>
+    <button class="btn danger" type="button" id="delYes">Delete</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

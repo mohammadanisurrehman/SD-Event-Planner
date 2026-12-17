@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings | Standard Event Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/bookings.css">
+</head>
+<body>
+
+<div class="splash" id="splash">Checking access...</div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="logo" href="dashboard.html">Standard <span>Event</span> Planner</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="dashboard.html">Inventory</a>
+      <a class="on" href="bookings.html">Bookings</a>
+      <a class="owner-only" href="reports.html">Reports</a>
+    </nav>
+    <div class="who">
+      <span id="who"></span>
+      <button class="btn-out" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page" id="app" hidden>
+  <div class="head">
+    <div>
+      <h1>Bookings</h1>
+      <p class="sub">Record who has taken what, and when it comes back. Availability is checked by date.</p>
+    </div>
+    <button class="btn" id="addBtn" type="button">+ New booking</button>
+  </div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><span>To deliver today</span><b id="tDeliver">0</b></div>
+    <div class="tile"><span>Due back or overdue</span><b id="tDue">0</b></div>
+    <div class="tile"><span>With customers now</span><b id="tOut">0</b></div>
+    <div class="tile warn"><span>Pending approval</span><b id="tPending">0</b></div>
+  </section>
+
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" class="on" data-view="all">All bookings</button>
+    <button type="button" data-view="requests">New website requests <span class="badge" id="reqBadge">0</span></button>
+  </div>
+
+  <div class="toolbar toolbar-b">
+    <input id="search" type="search" placeholder="Search by name, phone or place" aria-label="Search bookings">
+    <input id="dateFilter" type="date" aria-label="Show bookings active on this date" title="Show bookings active on this date">
+    <select id="statusFilter" aria-label="Status">
+      <option value="">All statuses</option>
+      <option value="pending">Pending</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="delivered">Delivered</option>
+      <option value="returned">Returned</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+    <select id="payFilter" class="owner-only" aria-label="Payment status">
+      <option value="">All payments</option>
+      <option value="pending">Payment pending</option>
+      <option value="advance">Advance</option>
+      <option value="clear">Payment clear</option>
+    </select>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th><th>Dates</th><th>Items</th>
+          <th class="num owner-only">Payment</th><th>Status</th><th class="act">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+</main>
+
+<!-- New / Edit booking -->
+<dialog id="bookDialog" aria-labelledby="bkTitle">
+  <form id="bookForm" novalidate>
+    <h2 id="bkTitle">New booking</h2>
+    <div class="alert" id="formAlert" role="alert" hidden></div>
+
+    <h3 class="sec">Customer</h3>
+    <div class="grid2">
+      <div><label for="fName">Customer name</label><input id="fName" maxlength="80" autocomplete="off"></div>
+      <div><label for="fPhone">Phone number</label><input id="fPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="fAddress">Address</label><input id="fAddress" maxlength="160" autocomplete="off"></div>
+      <div><label for="fPlace">Event place</label><input id="fPlace" maxlength="120" autocomplete="off" placeholder="Venue or location of the event"></div>
+    </div>
+
+    <h3 class="sec">Dates</h3>
+    <div class="grid2">
+      <div><label for="fOut">Date items go out</label><input id="fOut" type="date"></div>
+      <div><label for="fRet">Date items come back</label><input id="fRet" type="date"></div>
+    </div>
+
+    <h3 class="sec">Items</h3>
+    <div id="lines"></div>
+    <button class="btn-ghost add-line" type="button" id="addLine">+ Add another item</button>
+
+    <h3 class="sec">Pickup and delivery</h3>
+    <div class="grid3">
+      <div><label for="fCarry">Taken by (name)</label><input id="fCarry" maxlength="80" autocomplete="off"></div>
+      <div><label for="fCarryPhone">Taken by (phone)</label><input id="fCarryPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="off"></div>
+      <div><label for="fStaff">Delivered by (our staff)</label><input id="fStaff" maxlength="80" autocomplete="off"></div>
+    </div>
+
+    <h3 class="sec">Details</h3>
+    <div class="grid2">
+      <div class="owner-only"><label for="fAmount">Total bill (Rs)</label><input id="fAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="As agreed with the customer"></div>
+      <div class="owner-only"><label for="fAdvance">Advance received (Rs)</label><input id="fAdvance" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave empty if none"></div>
+      <div id="statusRow">
+        <label for="fStatus">Booking status</label>
+        <select id="fStatus">
+          <option value="confirmed">Confirmed (reserves the items)</option>
+          <option value="pending">Pending (does not reserve items)</option>
+        </select>
+      </div>
+    </div>
+    <label for="fNotes">Notes</label>
+    <textarea id="fNotes" rows="2" maxlength="500"></textarea>
+
+    <div class="dlg-actions">
+      <button class="btn-ghost" type="button" id="cancelBtn">Close</button>
+      <button class="btn" type="submit" id="saveBtn">Save booking</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Record return -->
+<dialog id="retDialog" aria-labelledby="retTitle">
+  <form id="retForm" novalidate>
+    <h2 id="retTitle">Record return</h2>
+    <p id="retInfo"></p>
+    <div class="alert" id="retAlert" role="alert" hidden></div>
+    <div id="retRows"></div>
+    <div class="owner-only dmg">
+      <label for="retDamage">Damage charge (Rs)</label>
+      <input id="retDamage" type="number" min="0" step="1" inputmode="numeric" placeholder="As agreed with the customer">
+    </div>
+    <p class="note">Damaged or lost items are removed from the total stock automatically.</p>
+    <div class="dlg-actions">
+      <button class="btn-ghost" type="button" id="retCancel">Close</button>
+      <button class="btn" type="submit" id="retSave">Save return</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <form id="payForm" novalidate>
+    <h2 id="payTitle">Payment</h2>
+    <p id="payInfo"></p>
+    <div class="alert" id="payAlert" role="alert" hidden></div>
+    <label for="pTotal">Total bill (Rs)</label>
+    <input id="pTotal" type="number" min="0" step="1" inputmode="numeric">
+    <label for="pAdvance">Advance received (Rs)</label>
+    <input id="pAdvance" type="number" min="0" step="1" inputmode="numeric">
+    <label for="pDamage">Damage charge (Rs)</label>
+    <input id="pDamage" type="number" min="0" step="1" inputmode="numeric">
+    <label for="pStatus">Payment status</label>
+    <select id="pStatus">
+      <option value="pending">Pending</option>
+      <option value="advance">Advance</option>
+      <option value="clear">Payment clear</option>
+    </select>
+    <dl class="sum">
+      <div><dt>Bill with damage</dt><dd id="pDue"></dd></div>
+      <div><dt>Received</dt><dd id="pGot"></dd></div>
+      <div><dt>Balance</dt><dd id="pBal"></dd></div>
+    </dl>
+    <div class="dlg-actions">
+      <button class="btn-ghost" type="button" id="payCancel">Close</button>
+      <button class="btn" type="submit" id="paySave">Save payment</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Booking details -->
+<dialog id="infoDialog" aria-labelledby="infoTitle">
+  <div class="info-box">
+    <h2 id="infoTitle"></h2>
+    <p id="infoRef"></p>
+    <div id="infoBody"></div>
+    <div id="receiptBox">
+      <h3 class="sec">Receipt</h3>
+      <label for="rcNote">Note on receipt (optional)</label>
+      <textarea id="rcNote" rows="3" maxlength="400" placeholder="Write anything for this customer"></textarea>
+      <div class="alert" id="rcAlert" role="alert" hidden></div>
+      <div class="rc-actions">
+        <button class="btn-ghost" type="button" id="rcPrint">Print receipt</button>
+        <button class="btn-ghost" type="button" id="rcPdf">Download PDF</button>
+        <button class="btn-ghost" type="button" id="rcWa">Send on WhatsApp</button>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="infoClose">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="confirmDialog" aria-labelledby="cfTitle">
+  <h2 id="cfTitle"></h2>
+  <p id="cfText"></p>
+  <div class="dlg-actions">
+    <button class="btn-ghost" type="button" id="cfNo">Cancel</button>
+    <button class="btn danger" type="button" id="cfYes">Confirm</button>
+  </div>
+</dialog>
+
+<div id="receipt"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="js/bookings.js"></script>
+</body>
+</html>

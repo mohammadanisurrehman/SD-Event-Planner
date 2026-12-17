@@ -1,0 +1,123 @@
+/* Extra styles for bookings.html (loaded after dashboard.css) */
+
+.toolbar-b{grid-template-columns:1fr 170px 160px 170px}
+.is-staff .toolbar-b{grid-template-columns:1fr 190px 170px}
+
+/* details popup */
+tbody tr[data-row]{cursor:pointer}
+.cust .name{display:block;border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left}
+.cust .name:hover{text-decoration:underline}
+#infoDialog{width:min(560px,calc(100% - 28px));max-height:92vh;overflow:auto;padding:0}
+.info-box{padding:28px}
+#infoDialog h2{margin-bottom:2px;overflow-wrap:anywhere}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.info dt{color:var(--muted)}
+.info dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.notes{white-space:pre-line;overflow-wrap:anywhere}
+
+/* receipt: hidden on screen, the only thing on paper */
+.rc-actions{display:flex;gap:10px;flex-wrap:wrap}
+#receipt{display:none}
+@media print{
+  body{background:#fff}
+  body > *{display:none!important}
+  body > #receipt{display:block!important;max-width:640px;margin:0 auto;color:#000}
+  #receipt h1{font-size:1.6rem}
+  #receipt h2{font-size:1.1rem;margin:18px 0 6px}
+  #receipt table{display:table;margin-top:10px;width:100%}
+  #receipt tbody{display:table-row-group}
+  #receipt tr{display:table-row}
+  #receipt td{display:table-cell;width:auto;padding:5px 0;border-bottom:1px solid #ccc;text-align:left}
+  #receipt td + td{text-align:right;font-weight:700}
+  #receipt tbody tr{padding:0;border:0}
+  .thanks{margin-top:22px;text-align:center;font-weight:700}
+  .rc-note{margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}
+  .write i{display:block;height:34px;border-bottom:1px solid #999}
+}
+
+/* payments */
+.pay b{display:block;white-space:nowrap}
+.pay small{display:block;color:var(--muted)}
+.chip.pay-pending{background:#FDECEA;color:var(--err)}
+.chip.pay-advance{background:#FFF0CC;color:var(--amber)}
+.chip.pay-clear{background:#E7F4EC;color:var(--ok)}
+#payDialog{width:min(460px,calc(100% - 28px));max-height:92vh;overflow:auto}
+#payInfo{margin-bottom:14px}
+.dmg{margin-top:16px}
+.sum div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.sum dd{font-weight:700}
+
+/* status chips */
+.chip.pending{background:#FFF0CC;color:var(--amber)}
+.chip.confirmed{background:#E4EEF9;color:#1F4E8C}
+.chip.delivered{background:#E7F4EC;color:var(--ok)}
+.chip.returned{background:#ECE8E4;color:var(--muted)}
+.chip.cancelled{background:#FDECEA;color:var(--err)}
+.chip.overdue{background:var(--err);color:#fff;margin-left:6px}
+
+/* table cells */
+.cust b{display:block}
+.cust small{display:block;color:var(--muted);font-weight:500}
+.dates{white-space:nowrap}
+.dates small{display:block;color:var(--muted)}
+.items-sum{max-width:260px;color:var(--text);font-size:.95rem}
+.mini.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mini.pri:hover{background:var(--ink-2)}
+.act{white-space:normal}
+.act .mini{margin:2px 0 2px 4px}
+
+/* staff cannot see money */
+.is-staff .owner-only{display:none!important}
+
+/* booking dialog */
+#bookDialog{width:min(760px,calc(100% - 28px));max-height:92vh;overflow:auto}
+#retDialog{width:min(640px,calc(100% - 28px));max-height:92vh;overflow:auto}
+.sec{font-family:var(--serif);font-size:1.1rem;margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+#bookForm h2 + .alert + .sec,#bookForm h2 + .sec{border-top:0;padding-top:0;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+dialog select,dialog textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--paper);margin-bottom:16px;color:var(--text)}
+dialog select:focus,dialog textarea:focus{border-color:var(--gold);outline:none}
+dialog textarea{resize:vertical;min-height:70px}
+.bad{border-color:var(--err)!important}
+
+/* item rows */
+.line{display:grid;grid-template-columns:1.6fr 110px 1fr auto;gap:10px;align-items:start;margin-bottom:12px}
+.line input,.line select{margin:0}
+.hint{font-size:.88rem;color:var(--muted);padding-top:12px;line-height:1.35}
+.hint.ok{color:var(--ok);font-weight:700}
+.hint.bad{color:var(--err);font-weight:700}
+.rm{font-size:1.2rem;line-height:1;padding:9px 14px;margin:0}
+.add-line{padding:9px 18px;font-size:.92rem}
+
+/* return rows */
+.rrow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.rrow b{padding-bottom:12px}
+.rrow > span{padding-bottom:12px;color:var(--muted)}
+.rrow label{margin:0;font-size:.82rem;color:var(--muted);font-weight:500}
+.rrow input{margin:4px 0 0}
+#retInfo{margin-bottom:14px}
+
+@media(max-width:820px){
+  .toolbar-b,.is-staff .toolbar-b{grid-template-columns:1fr 1fr}
+  .toolbar-b input:first-child{grid-column:1/-1}
+  .items-sum{max-width:none}
+  td.c-state{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .line{grid-template-columns:1fr 90px auto}
+  .line .hint{grid-column:1/-1;padding-top:0;margin-top:-4px}
+  .rrow{grid-template-columns:1fr 1fr}
+  .rrow b,.rrow > span{padding-bottom:0}
+  .rrow b{grid-column:1/-1}
+}
+
+/* view switch: all bookings / new website requests */
+.seg{display:inline-flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{border:0;background:none;font:inherit;font-weight:700;font-size:.93rem;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.badge{display:inline-block;min-width:22px;padding:0 7px;margin-left:6px;border-radius:999px;background:var(--line);color:var(--ink);font-size:.8rem;line-height:22px;text-align:center}
+.badge.hot{background:var(--rose);color:#fff}
+.seg button.on .badge:not(.hot){background:#ffffff33;color:#fff}

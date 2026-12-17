@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reports | Standard Event Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+
+<div class="splash" id="splash">Checking access...</div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="logo" href="dashboard.html">Standard <span>Event</span> Planner</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="dashboard.html">Inventory</a>
+      <a href="bookings.html">Bookings</a>
+      <a class="on" href="reports.html">Reports</a>
+    </nav>
+    <div class="who">
+      <span id="who"></span>
+      <button class="btn-out" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page" id="app" hidden>
+  <div class="head">
+    <div>
+      <h1>Reports</h1>
+      <p class="sub" id="todayText"></p>
+    </div>
+  </div>
+
+  <h2 class="rh">Going out today</h2>
+  <div class="box" id="goOut"></div>
+
+  <h2 class="rh">Coming back (today and overdue)</h2>
+  <div class="box" id="comeBack"></div>
+
+  <div class="rhead">
+    <h2 class="rh">Month</h2>
+    <input id="month" type="month" aria-label="Choose month">
+  </div>
+  <p class="hintline">Counted by the date items go out. Cancelled bookings and unconfirmed requests are not included.</p>
+  <section class="tiles" aria-label="Month summary">
+    <div class="tile"><span>Bookings</span><b id="mCount">0</b></div>
+    <div class="tile"><span>Total bill (with damage)</span><b id="mBill">Rs 0</b></div>
+    <div class="tile"><span>Received for these bookings</span><b id="mGot">Rs 0</b></div>
+    <div class="tile warn"><span>Balance</span><b id="mBal">Rs 0</b></div>
+  </section>
+  <p class="hintline" id="mNote"></p>
+
+  <h2 class="rh">Customers who still have to pay</h2>
+  <p class="hintline" id="dueNote"></p>
+  <div class="box" id="dues"></div>
+</main>
+
+<dialog id="infoDialog" aria-labelledby="infoTitle">
+  <div class="info-box">
+    <h2 id="infoTitle"></h2>
+    <p id="infoRef"></p>
+    <div id="infoBody"></div>
+    <div class="dlg-actions">
+      <button class="btn-ghost" type="button" id="infoClose">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

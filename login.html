@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Login | Standard Event Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<main class="login-page">
+  <section class="brand-side" aria-hidden="false">
+    <a class="back" href="index.html">&#8592; Back to website</a>
+    <div class="brand-copy">
+      <p class="brand-name">Standard <span>Event</span> Planner</p>
+      <h1>Inventory, rentals and payments in one place.</h1>
+      <p>Sign in to see what is in stock, who has taken what, and what is still pending.</p>
+    </div>
+  </section>
+
+  <section class="form-side">
+    <div class="card">
+      <h2 id="formTitle">Owner sign in</h2>
+      <p class="hint" id="formHint">Use the email and password created for the owner account.</p>
+
+      <div class="alert" id="alert" role="alert" hidden></div>
+
+      <!-- Sign in form -->
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" inputmode="email" required>
+
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" type="password" autocomplete="current-password" required minlength="6">
+          <button type="button" class="toggle" id="togglePw" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+
+        <button class="submit" id="loginBtn" type="submit">Sign in</button>
+        <button class="link" id="forgotBtn" type="button">Forgot password?</button>
+      </form>
+
+      <!-- New password form (opened from the reset email) -->
+      <form id="newPwForm" novalidate hidden>
+        <label for="newPw">New password</label>
+        <input id="newPw" type="password" autocomplete="new-password" minlength="8">
+        <label for="newPw2">Confirm new password</label>
+        <input id="newPw2" type="password" autocomplete="new-password" minlength="8">
+        <button class="submit" id="newPwBtn" type="submit">Save new password</button>
+      </form>
+
+      <!-- Reset password form -->
+      <form id="resetForm" novalidate hidden>
+        <label for="resetEmail">Owner email</label>
+        <input id="resetEmail" type="email" autocomplete="email" inputmode="email" required>
+        <button class="submit" id="resetBtn" type="submit">Send reset link</button>
+        <button class="link" id="backBtn" type="button">Back to sign in</button>
+      </form>
+    </div>
+    <p class="foot">Only the owner can sign in here. Customers do not need an account.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
