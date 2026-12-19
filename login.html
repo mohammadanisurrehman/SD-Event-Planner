@@ -13,56 +13,91 @@
 <body>
 
 <main class="login-page">
-  <section class="brand-side" aria-hidden="false">
-    <a class="back" href="index.html">&#8592; Back to website</a>
-    <div class="brand-copy">
-      <p class="brand-name">Standard <span>Event</span> Planner</p>
-      <h1>Inventory, rentals and payments in one place.</h1>
-      <p>Sign in to see what is in stock, who has taken what, and what is still pending.</p>
-    </div>
-  </section>
 
-  <section class="form-side">
-    <div class="card">
-      <h2 id="formTitle">Owner sign in</h2>
-      <p class="hint" id="formHint">Use the email and password created for the owner account.</p>
+  <!-- background: glowing blobs and rising balloons -->
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+  <div class="balloons" aria-hidden="true">
+    <span style="left:6%;--w:58px;--c:#F2A71B;--t:19s;--s:-2s"></span>
+    <span style="left:17%;--w:44px;--c:#C8416B;--t:23s;--s:-11s"></span>
+    <span style="left:29%;--w:66px;--c:#F28DAB;--t:26s;--s:-6s"></span>
+    <span style="left:44%;--w:40px;--c:#FFD27A;--t:21s;--s:-15s"></span>
+    <span style="left:58%;--w:62px;--c:#2F8F80;--t:25s;--s:-9s"></span>
+    <span style="left:71%;--w:48px;--c:#F2A71B;--t:20s;--s:-4s"></span>
+    <span style="left:83%;--w:60px;--c:#C8416B;--t:24s;--s:-13s"></span>
+    <span style="left:93%;--w:42px;--c:#F28DAB;--t:22s;--s:-18s"></span>
+  </div>
 
-      <div class="alert" id="alert" role="alert" hidden></div>
+  <a class="back" href="index.html">&#8592; Back to website</a>
 
-      <!-- Sign in form -->
-      <form id="loginForm" novalidate>
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="username" inputmode="email" required>
+  <div class="stage">
+    <div class="hang">
+      <div class="flip">
 
-        <label for="password">Password</label>
-        <div class="pw">
-          <input id="password" type="password" autocomplete="current-password" required minlength="6">
-          <button type="button" class="toggle" id="togglePw" aria-label="Show password" aria-pressed="false">Show</button>
+        <!-- ticket style sign in card -->
+        <div class="card">
+          <div class="stub">
+            <div class="stub-text">
+              <span class="pass">Owner pass</span>
+              <p class="brand">Standard <span>Event</span> Planner</p>
+              <p class="tag">Inventory, rentals and payments in one place.</p>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+
+          <div class="card-body">
+            <h2 id="formTitle">Owner sign in</h2>
+            <p class="hint" id="formHint">Use the email and password created for the owner account.</p>
+
+            <div class="alert" id="alert" role="alert" hidden></div>
+
+            <!-- Sign in form -->
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" autocomplete="username" inputmode="email" required>
+              </div>
+
+              <div class="field pw">
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required minlength="6">
+                <button type="button" class="toggle" id="togglePw" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+
+              <button class="submit" id="loginBtn" type="submit">Sign in</button>
+              <button class="link" id="forgotBtn" type="button">Forgot password?</button>
+            </form>
+
+            <!-- New password form (opened from the reset email) -->
+            <form id="newPwForm" novalidate hidden>
+              <div class="field">
+                <label for="newPw">New password</label>
+                <input id="newPw" type="password" autocomplete="new-password" minlength="8">
+              </div>
+              <div class="field">
+                <label for="newPw2">Confirm new password</label>
+                <input id="newPw2" type="password" autocomplete="new-password" minlength="8">
+              </div>
+              <button class="submit" id="newPwBtn" type="submit">Save new password</button>
+            </form>
+
+            <!-- Reset password form -->
+            <form id="resetForm" novalidate hidden>
+              <div class="field">
+                <label for="resetEmail">Owner email</label>
+                <input id="resetEmail" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <button class="submit" id="resetBtn" type="submit">Send reset link</button>
+              <button class="link" id="backBtn" type="button">Back to sign in</button>
+            </form>
+          </div>
         </div>
 
-        <button class="submit" id="loginBtn" type="submit">Sign in</button>
-        <button class="link" id="forgotBtn" type="button">Forgot password?</button>
-      </form>
-
-      <!-- New password form (opened from the reset email) -->
-      <form id="newPwForm" novalidate hidden>
-        <label for="newPw">New password</label>
-        <input id="newPw" type="password" autocomplete="new-password" minlength="8">
-        <label for="newPw2">Confirm new password</label>
-        <input id="newPw2" type="password" autocomplete="new-password" minlength="8">
-        <button class="submit" id="newPwBtn" type="submit">Save new password</button>
-      </form>
-
-      <!-- Reset password form -->
-      <form id="resetForm" novalidate hidden>
-        <label for="resetEmail">Owner email</label>
-        <input id="resetEmail" type="email" autocomplete="email" inputmode="email" required>
-        <button class="submit" id="resetBtn" type="submit">Send reset link</button>
-        <button class="link" id="backBtn" type="button">Back to sign in</button>
-      </form>
+      </div>
     </div>
     <p class="foot">Only the owner can sign in here. Customers do not need an account.</p>
-  </section>
+  </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

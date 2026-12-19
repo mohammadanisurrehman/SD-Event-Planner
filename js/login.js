@@ -1,10 +1,6 @@
 (function () {
   'use strict';
 
-  /* ===== 1. SUPABASE SETTINGS (paste your project values here) =====
-     Supabase Dashboard > Project Settings > API
-     - Project URL
-     - anon public key (this key is public; security comes from RLS policies) */
   var SUPABASE_URL = 'https://jzzxahizwbmscfuansmx.supabase.co';
   var SUPABASE_ANON_KEY = 'sb_publishable_AV9NyaU_5l7YSdBlig_QDQ_nYTTmNkS';
 
