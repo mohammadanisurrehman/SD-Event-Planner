@@ -72,7 +72,7 @@
     var b=$('#qOcc button.on');
     var msg='Hello Standard Event Planner, I want to check a date.\nOccasion: '+b.textContent+
       (qDate.value?'\nDate: '+qDate.value.split('-').reverse().join('-'):'');
-    window.open('https://wa.me/923293098069?text='+encodeURIComponent(msg),'_blank','noopener');
+    window.open('https://wa.me/923001271994?text='+encodeURIComponent(msg),'_blank','noopener');
   });
 
   // hide the floating WhatsApp button once the footer comes into view
