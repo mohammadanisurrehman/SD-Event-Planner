@@ -114,6 +114,26 @@ header.scrolled .nav{box-shadow:0 10px 34px #0004}
 .review a{font-weight:600;font-size:.92rem}
 .stars{color:var(--gold);letter-spacing:4px}
 
+/* all events and rental service */
+.svc-head{text-align:center}
+.svc-head .sub{margin:0 auto 10px}
+.svc-title{font-size:1.25rem;margin:30px 0 16px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.svc h4{font-size:1.05rem}
+.svc ul{list-style:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px;flex:1}
+.svc li{background:var(--cream);border-radius:999px;padding:5px 12px;font-size:.84rem}
+.svc a{font-weight:600;font-size:.88rem;color:var(--rose);text-decoration:none}
+.svc a:hover{text-decoration:underline}
+.svc-media{background:var(--ink);color:#fff;justify-content:space-between}
+.svc-media a{color:var(--gold-2)}
+.svc-media .price{font-size:2rem;font-weight:700;color:var(--gold-2);line-height:1.2}
+.svc-media .price small{display:block;font-size:.8rem;font-weight:500;color:#ffffffb3}
+.entry-car{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding:22px 26px;border-radius:16px;color:#fff;background:radial-gradient(circle at 0 0,#1F5A51,var(--ink) 70%)}
+.entry-car > span{font-size:2.2rem}
+.entry-car > div{flex:1;min-width:180px}
+.entry-car p{color:#ffffffb3;font-size:.9rem}
+
 /* quick date check */
 .quick-card{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:radial-gradient(circle at 0 0,#1F5A51,var(--ink) 60%);color:#fff;border-radius:24px;padding:38px;box-shadow:0 30px 50px -20px #0006}
 .quick-card p{color:#ffffff99}
@@ -150,6 +170,7 @@ footer p{max-width:270px;margin-bottom:18px}
 .wa{display:none}
 
 @media(max-width:900px){
+  .svc-grid{grid-template-columns:1fr 1fr}
   .strip{grid-auto-columns:calc((100% - 16px)/2)}
   .shots{grid-auto-columns:calc((100% - 16px)/2)}
   .feature,.quick-card,.contact-grid{grid-template-columns:1fr;gap:26px}
@@ -167,6 +188,8 @@ footer p{max-width:270px;margin-bottom:18px}
   .wa{display:block;position:fixed;right:16px;bottom:16px;z-index:30;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px #0004}
 }
 @media(max-width:520px){
+  .svc-grid{grid-template-columns:1fr}
+  .entry-car .btn{width:100%}
   .strip{grid-auto-columns:78%}
   .shots{grid-auto-columns:70%}
   .actions .btn{width:100%}
